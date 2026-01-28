@@ -1,0 +1,233 @@
+from reportlab.lib.pagesizes import A4
+from reportlab.lib import colors
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, HRFlowable
+from reportlab.lib.enums import TA_LEFT, TA_CENTER, TA_RIGHT
+
+# File Name
+file_name = "Vinayak_KA_Executive_CV.pdf"
+
+# Document Setup
+doc = SimpleDocTemplate(
+    file_name,
+    pagesize=A4,
+    rightMargin=50,
+    leftMargin=50,
+    topMargin=50,
+    bottomMargin=50
+)
+
+# Styles
+styles = getSampleStyleSheet()
+
+# Custom Styles
+style_name = ParagraphStyle(
+    'Name',
+    parent=styles['Normal'],
+    fontName='Helvetica-Bold',
+    fontSize=20,
+    leading=24,
+    alignment=TA_LEFT,
+    textColor=colors.black
+)
+
+style_contact = ParagraphStyle(
+    'Contact',
+    parent=styles['Normal'],
+    fontName='Helvetica',
+    fontSize=10,
+    leading=14,
+    alignment=TA_LEFT,
+    textColor=colors.black
+)
+
+style_section_header = ParagraphStyle(
+    'SectionHeader',
+    parent=styles['Normal'],
+    fontName='Helvetica-Bold',
+    fontSize=12,
+    leading=16,
+    spaceBefore=12,
+    spaceAfter=6,
+    alignment=TA_LEFT,
+    textColor=colors.black,
+    textTransform='uppercase'  # Visual effect handled in text
+)
+
+style_job_title = ParagraphStyle(
+    'JobTitle',
+    parent=styles['Normal'],
+    fontName='Helvetica-Bold',
+    fontSize=11,
+    leading=14,
+    spaceBefore=6,
+    alignment=TA_LEFT,
+    textColor=colors.black
+)
+
+style_company_date = ParagraphStyle(
+    'CompanyDate',
+    parent=styles['Normal'],
+    fontName='Helvetica-Bold',
+    fontSize=11,
+    leading=14,
+    alignment=TA_LEFT,
+    textColor=colors.black
+)
+
+style_body = ParagraphStyle(
+    'Body',
+    parent=styles['Normal'],
+    fontName='Helvetica',
+    fontSize=10.5,
+    leading=14,
+    alignment=TA_LEFT,
+    textColor=colors.black,
+    spaceAfter=2
+)
+
+style_bullet = ParagraphStyle(
+    'Bullet',
+    parent=styles['Normal'],
+    fontName='Helvetica',
+    fontSize=10.5,
+    leading=14,
+    alignment=TA_LEFT,
+    leftIndent=15,
+    bulletIndent=5,
+    spaceAfter=2,
+    textColor=colors.black
+)
+
+style_footer = ParagraphStyle(
+    'Footer',
+    parent=styles['Normal'],
+    fontName='Helvetica',
+    fontSize=9,
+    leading=12,
+    alignment=TA_LEFT,
+    textColor=colors.grey
+)
+
+# Content Construction
+story = []
+
+# --- Header ---
+story.append(Paragraph("VINAYAK KA", style_name))
+story.append(Spacer(1, 4))
+story.append(Paragraph("+91 7902544680 | vinayakkaithakadan@gmail.com | Alappuzha, Kerala, India", style_contact))
+story.append(Spacer(1, 20))
+
+# --- Professional Summary ---
+story.append(Paragraph("PROFESSIONAL SUMMARY", style_section_header))
+story.append(HRFlowable(width="100%", thickness=0.5, color=colors.black, spaceBefore=1, spaceAfter=8))
+story.append(Paragraph(
+    "Financial control specialist with over 4 years of experience in luxury hospitality finance operations, F&B cost governance, and internal audit. Currently managing revenue integrity and margin analysis for EIH Limited (The Oberoi Group) with a focus on variance minimization and process compliance. Positioned for leadership in Cost Control and Financial Management roles.",
+    style_body
+))
+story.append(Spacer(1, 15))
+
+# --- Core Competencies ---
+story.append(Paragraph("CORE COMPETENCIES", style_section_header))
+story.append(HRFlowable(width="100%", thickness=0.5, color=colors.black, spaceBefore=1, spaceAfter=8))
+competencies = [
+    "<b>Financial Control & Governance:</b> F&B cost containment, margin monitoring, and internal audit coordination.",
+    "<b>Revenue Assurance:</b> Daily revenue reconciliation, POS-PMS alignment (MICROS/Opera), and void/exception reporting.",
+    "<b>Inventory Management:</b> Lifecycle inventory governance, surprise stock audits, and variance tracking.",
+    "<b>Cost Engineering:</b> Recipe costing, buffet margin analysis, and menu engineering support.",
+    "<b>Statutory Compliance:</b> GST return filing, bank reconciliation, and statutory reporting."
+]
+for comp in competencies:
+    story.append(Paragraph(f"• {comp}", style_bullet))
+story.append(Spacer(1, 15))
+
+# --- Education ---
+story.append(Paragraph("EDUCATION", style_section_header))
+story.append(HRFlowable(width="100%", thickness=0.5, color=colors.black, spaceBefore=1, spaceAfter=8))
+story.append(Paragraph("<b>Bachelor of Commerce (Taxation & Finance)</b>", style_body))
+story.append(Paragraph("Mahatma Gandhi University | 2018 – 2021", style_body))
+story.append(Spacer(1, 6))
+story.append(Paragraph("<b>Higher Secondary (Commerce)</b>", style_body))
+story.append(Paragraph("VVHS Kodamthuruth | 2015 – 2017", style_body))
+story.append(Spacer(1, 15))
+
+# --- Professional Experience ---
+story.append(Paragraph("PROFESSIONAL EXPERIENCE", style_section_header))
+story.append(HRFlowable(width="100%", thickness=0.5, color=colors.black, spaceBefore=1, spaceAfter=8))
+
+# Job 1
+story.append(Paragraph("EIH LIMITED (THE OBEROI GROUP)", style_company_date))
+story.append(Paragraph("Finance Associate – Food & Beverage Control | Apr 2024 – Present", style_job_title))
+story.append(Spacer(1, 4))
+job1_bullets = [
+    "<b>Revenue Reconciliation:</b> Direct the daily reconciliation of F&B sales depletion against MICROS-Opera reporting, ensuring 100% alignment between physical consumption and recorded revenue.",
+    "<b>Internal Audit & Compliance:</b> Enforce strict governance over void bills, close-of-day reports, and exception logs to mitigate revenue leakage and strengthen internal control frameworks.",
+    "<b>Inventory Governance:</b> Execute rigorous monthly liquor inventory verifications and unannounced spot audits to identify variances and enforce stock accountability.",
+    "<b>Margin Optimization:</b> Engineer detailed recipe and buffet costing models to support menu pricing strategies and maintain target food cost percentages.",
+    "<b>Financial Reporting:</b> Prepare comprehensive variance analysis reports for management review, highlighting cost deviations and recommending corrective operational actions."
+]
+for b in job1_bullets:
+    story.append(Paragraph(f"• {b}", style_bullet))
+story.append(Spacer(1, 12))
+
+# Job 2
+story.append(Paragraph("TAJ MALABAR RESORTS & SPA (COCHIN / CHENNAI / MADURAI)", style_company_date))
+story.append(Paragraph("Materials Department Assistant | Dec 2022 – Apr 2024", style_job_title))
+story.append(Spacer(1, 4))
+job2_bullets = [
+    "<b>Supply Chain Control:</b> Managed the end-to-end procurement cycle, including purchase order validation, goods receiving, and strict quality compliance checks.",
+    "<b>Inventory Accountability:</b> Served as Store In-Charge (Chennai unit), maintaining absolute accountability for stock levels, storage standards, and issuance protocols.",
+    "<b>Audit Preparation:</b> Conducted systematic stock verifications and prepared closing stock reports to facilitate seamless internal and external audits."
+]
+for b in job2_bullets:
+    story.append(Paragraph(f"• {b}", style_bullet))
+story.append(Spacer(1, 12))
+
+# Job 3
+story.append(Paragraph("FRG ASSOCIATES", style_company_date))
+story.append(Paragraph("Audit Assistant | Aug 2021 – Dec 2022", style_job_title))
+story.append(Spacer(1, 4))
+job3_bullets = [
+    "<b>Taxation Compliance:</b> Executed monthly GST return filings and ensured adherence to statutory tax regulations for diverse client portfolios.",
+    "<b>Financial Reconciliation:</b> Prepared precise bank reconciliation statements and maintained accurate books of accounts using Tally ERP.",
+    "<b>Stock Verification:</b> Led quarterly and annual physical stock verifications to validate asset existence and support audit reporting requirements."
+]
+for b in job3_bullets:
+    story.append(Paragraph(f"• {b}", style_bullet))
+story.append(Spacer(1, 12))
+
+# Job 4
+story.append(Paragraph("UMESH TAX CONSULTANTS", style_company_date))
+story.append(Paragraph("Trainee – Accounts & Taxation | Feb 2021 – Jul 2021", style_job_title))
+story.append(Spacer(1, 4))
+job4_bullets = [
+    "<b>Ledger Maintenance:</b> Processed daily accounting entries and assisted in the preparation of financial statements under senior supervision.",
+    "<b>Tax Filing Support:</b> Assisted in the computation and filing of GST returns, ensuring data accuracy and timeliness."
+]
+for b in job4_bullets:
+    story.append(Paragraph(f"• {b}", style_bullet))
+story.append(Spacer(1, 15))
+
+# --- Systems & Tools ---
+story.append(Paragraph("SYSTEMS & TOOLS", style_section_header))
+story.append(HRFlowable(width="100%", thickness=0.5, color=colors.black, spaceBefore=1, spaceAfter=8))
+systems = [
+    "MICROS POS",
+    "Opera PMS",
+    "SAP",
+    "Oracle",
+    "Tally Prime",
+    "MS Excel (Advanced)"
+]
+for sys in systems:
+    story.append(Paragraph(f"• {sys}", style_bullet))
+story.append(Spacer(1, 20))
+
+# --- Personal Details ---
+story.append(Paragraph("PERSONAL DETAILS", style_section_header))
+story.append(HRFlowable(width="100%", thickness=0.5, color=colors.black, spaceBefore=1, spaceAfter=8))
+story.append(Paragraph("Date of Birth: 21 August 1999 | Nationality: Indian | Gender: Male | Location: Kodamthuruth, Alappuzha", style_footer))
+
+# Build
+doc.build(story)
+
